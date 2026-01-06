@@ -1,0 +1,300 @@
+{
+  "metadata": {
+    "project": "PXD035699_IQDMA_SeAx_CTCL",
+    "created": "2025-12-05T20:45:00Z",
+    "purpose": "Complete pipeline commands for MSFragger + MSBooster + Percolator",
+    "version": "1.0",
+    "tools": {
+      "fragpipe_version": "22.0 (based on MSBooster 1.2.31)",
+      "msfragger_version": "4.3",
+      "msbooster_version": "1.2.31",
+      "percolator_version": "3.6.5",
+      "java_version": "JDK 21.0.2"
+    }
+  },
+
+  "tool_paths": {
+    "java": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/jdk-21.0.2/bin/java",
+    "msfragger_jar": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/fragpipe/tools/MSFragger-4.3/MSFragger-4.3.jar",
+    "msbooster_jar": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/fragpipe/tools/MSBooster-1.2.31.jar",
+    "percolator": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/fragpipe/tools/percolator_3_6_5/linux/percolator"
+  },
+
+  "input_data": {
+    "mzml_directory": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/mzml_30112025/",
+    "mzml_files": [
+      "NBCC123_20220406_Gunning_Taleb_ST_HS_F1.mzML",
+      "NBCC123_20220406_Gunning_Taleb_ST_HS_F2.mzML",
+      "NBCC123_20220406_Gunning_Taleb_ST_HS_F3.mzML",
+      "NBCC123_20220406_Gunning_Taleb_ST_HS_F4.mzML",
+      "NBCC123_20220406_Gunning_Taleb_ST_HS_F5_rerun.mzML",
+      "NBCC123_20220406_Gunning_Taleb_ST_HS_F6.mzML",
+      "NBCC123_20220406_Gunning_Taleb_ST_HS_F7.mzML",
+      "NBCC123_20220406_Gunning_Taleb_ST_HS_F8.mzML"
+    ],
+    "database": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/databases/pass1_target_decoy_database.fasta"
+  },
+
+  "msbooster_settings": {
+    "model": "TMT_HCD_DeepLearning",
+    "model_note": "REQUIRED for TMT-labeled data - uses Koina server for Prosit predictions",
+    "koina_server": "https://koina.wilhelmlab.org:443/v2/models/",
+    "memory": "32G",
+    "threads": 16,
+    "features_added": [
+      "predicted_RT (retention time)",
+      "predicted_spectra (MS2 intensities)",
+      "spectral_similarity_score"
+    ]
+  },
+
+  "percolator_settings": {
+    "protein_decoy_pattern": "rev_",
+    "threads": 16,
+    "output_files": [
+      "percolator_psms.tsv",
+      "percolator_peptides.tsv",
+      "percolator_decoy_psms.tsv",
+      "percolator_decoy_peptides.tsv"
+    ]
+  },
+
+  "tier1_canonical": {
+    "description": "Canonical tryptic search - strict, high-confidence identifications",
+    "status": "MSFragger COMPLETED, MSBooster PENDING, Percolator PENDING",
+    "directory": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/analyzed_dataset_30112025/tier1_canonical/",
+    "params_file": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/tier1_canonical.params",
+    "existing_pin_file": "tier1_merged.pin",
+    "msfragger_already_run": true,
+
+    "key_parameters": {
+      "enzyme": "Trypsin (KR, not before P)",
+      "specificity": "Fully tryptic (num_enzyme_termini = 2)",
+      "precursor_tolerance": "20 ppm",
+      "fragment_tolerance": "0.5 Da",
+      "missed_cleavages": 2,
+      "fixed_mods": {
+        "TMT11plex_Nterm": "+229.16293 Da",
+        "TMT11plex_K": "+229.16293 Da",
+        "Carbamidomethyl_C": "+57.02146 Da"
+      },
+      "variable_mods": {
+        "Oxidation_M": "+15.99490 Da (max 3)",
+        "Deamidation_NQ": "+0.98400 Da (max 3)"
+      }
+    },
+
+    "commands": {
+      "step1_msfragger": {
+        "note": "ALREADY COMPLETED - PIN files exist",
+        "command": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/jdk-21.0.2/bin/java -Xmx64G -jar /mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/fragpipe/tools/MSFragger-4.3/MSFragger-4.3.jar /mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/tier1_canonical.params /mnt/storage_4t/pxdo35699_SPS_deep_2025/mzml_30112025/*.mzML 2>&1 | tee tier1_msfragger.log"
+      },
+
+      "step2_msbooster": {
+        "note": "TO BE RUN - uses existing tier1_merged.pin",
+        "command": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/jdk-21.0.2/bin/java -Xmx32G -jar /mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/fragpipe/tools/MSBooster-1.2.31.jar --DiasFile /mnt/storage_4t/pxdo35699_SPS_deep_2025/analyzed_dataset_30112025/tier1_canonical/tier1_merged.pin --specDir /mnt/storage_4t/pxdo35699_SPS_deep_2025/mzml_30112025 --predModel TMT_HCD_DeepLearning --koina https://koina.wilhelmlab.org:443/v2/models/ --numThreads 16 2>&1 | tee tier1_msbooster.log",
+        "output": "tier1_merged_msbooster.pin"
+      },
+
+      "step3_percolator": {
+        "note": "TO BE RUN - uses MSBooster-enhanced PIN",
+        "command": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/fragpipe/tools/percolator_3_6_5/linux/percolator --results-psms tier1_percolator_psms.tsv --results-peptides tier1_percolator_peptides.tsv --decoy-results-psms tier1_percolator_decoy_psms.tsv --decoy-results-peptides tier1_percolator_decoy_peptides.tsv --protein-decoy-pattern rev_ --num-threads 16 tier1_merged_msbooster.pin 2>&1 | tee tier1_percolator.log"
+      },
+
+      "step4_qc": {
+        "command": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/qc_percolator_analysis.sh tier1_percolator_psms.tsv tier1_qc_report.txt"
+      }
+    }
+  },
+
+  "tier2a_semi_specific": {
+    "description": "Semi-specific search - captures endogenous protease products",
+    "status": "MSFragger COMPLETED, MSBooster PENDING, Percolator PENDING",
+    "directory": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/analyzed_dataset_30112025/tier2/tier2a_semi_specific/",
+    "params_file": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/tier2a_semi_specific.params",
+    "existing_pin_file": "tier2a_merged.pin",
+    "msfragger_already_run": true,
+
+    "key_parameters": {
+      "enzyme": "Trypsin (KR, not before P)",
+      "specificity": "Semi-tryptic (num_enzyme_termini = 1)",
+      "precursor_tolerance": "20 ppm",
+      "fragment_tolerance": "0.5 Da",
+      "missed_cleavages": 2,
+      "peptide_length": "7-35",
+      "fixed_mods": {
+        "TMT11plex_Nterm": "+229.16293 Da",
+        "TMT11plex_K": "+229.16293 Da",
+        "Carbamidomethyl_C": "+57.02146 Da"
+      },
+      "variable_mods": {
+        "Oxidation_M": "+15.99490 Da (max 2)",
+        "Acetyl_ProteinNterm": "+42.01060 Da (max 1)",
+        "PyroGlu_Q": "-17.02650 Da (max 1)"
+      }
+    },
+
+    "commands": {
+      "step1_msfragger": {
+        "note": "ALREADY COMPLETED - PIN files exist",
+        "command": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/jdk-21.0.2/bin/java -Xmx64G -jar /mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/fragpipe/tools/MSFragger-4.3/MSFragger-4.3.jar /mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/tier2a_semi_specific.params /mnt/storage_4t/pxdo35699_SPS_deep_2025/mzml_30112025/*.mzML 2>&1 | tee tier2a_msfragger.log"
+      },
+
+      "step2_msbooster": {
+        "note": "TO BE RUN - uses existing tier2a_merged.pin",
+        "command": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/jdk-21.0.2/bin/java -Xmx32G -jar /mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/fragpipe/tools/MSBooster-1.2.31.jar --DiaFile /mnt/storage_4t/pxdo35699_SPS_deep_2025/analyzed_dataset_30112025/tier2/tier2a_semi_specific/tier2a_merged.pin --specDir /mnt/storage_4t/pxdo35699_SPS_deep_2025/mzml_30112025 --predModel TMT_HCD_DeepLearning --koina https://koina.wilhelmlab.org:443/v2/models/ --numThreads 16 2>&1 | tee tier2a_msbooster.log",
+        "output": "tier2a_merged_msbooster.pin"
+      },
+
+      "step3_percolator": {
+        "note": "TO BE RUN - uses MSBooster-enhanced PIN",
+        "command": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/fragpipe/tools/percolator_3_6_5/linux/percolator --results-psms tier2a_percolator_psms.tsv --results-peptides tier2a_percolator_peptides.tsv --decoy-results-psms tier2a_percolator_decoy_psms.tsv --decoy-results-peptides tier2a_percolator_decoy_peptides.tsv --protein-decoy-pattern rev_ --num-threads 16 tier2a_merged_msbooster.pin 2>&1 | tee tier2a_percolator.log"
+      },
+
+      "step4_qc": {
+        "command": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/qc_percolator_analysis.sh tier2a_percolator_psms.tsv tier2a_qc_report.txt"
+      }
+    }
+  },
+
+  "tier2b_phospho": {
+    "description": "Phosphoproteomics search - critical for STAT3/5 and PAK signaling",
+    "status": "MSFragger COMPLETED, MSBooster PENDING, Percolator PENDING",
+    "directory": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/analyzed_dataset_30112025/tier2/tier2b_phospho/",
+    "params_file": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/tier2b_phospho.params",
+    "existing_pin_file": "tier2b_merged.pin",
+    "msfragger_already_run": true,
+
+    "key_parameters": {
+      "enzyme": "Trypsin (KR, not before P)",
+      "specificity": "Fully tryptic (num_enzyme_termini = 2)",
+      "precursor_tolerance": "20 ppm",
+      "fragment_tolerance": "0.5 Da",
+      "missed_cleavages": 2,
+      "localize_delta_mass": true,
+      "fixed_mods": {
+        "TMT11plex_Nterm": "+229.16293 Da",
+        "TMT11plex_K": "+229.16293 Da",
+        "Carbamidomethyl_C": "+57.02146 Da"
+      },
+      "variable_mods": {
+        "Oxidation_M": "+15.99490 Da (max 2)",
+        "Phospho_STY": "+79.96633 Da (max 3)",
+        "Acetyl_ProteinNterm": "+42.01060 Da (max 1)"
+      }
+    },
+
+    "commands": {
+      "step1_msfragger": {
+        "note": "ALREADY COMPLETED - PIN files exist",
+        "command": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/jdk-21.0.2/bin/java -Xmx64G -jar /mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/fragpipe/tools/MSFragger-4.3/MSFragger-4.3.jar /mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/tier2b_phospho.params /mnt/storage_4t/pxdo35699_SPS_deep_2025/mzml_30112025/*.mzML 2>&1 | tee tier2b_msfragger.log"
+      },
+
+      "step2_msbooster": {
+        "note": "TO BE RUN - uses existing tier2b_merged.pin",
+        "command": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/jdk-21.0.2/bin/java -Xmx32G -jar /mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/fragpipe/tools/MSBooster-1.2.31.jar --DiaFile /mnt/storage_4t/pxdo35699_SPS_deep_2025/analyzed_dataset_30112025/tier2/tier2b_phospho/tier2b_merged.pin --specDir /mnt/storage_4t/pxdo35699_SPS_deep_2025/mzml_30112025 --predModel TMT_HCD_DeepLearning --koina https://koina.wilhelmlab.org:443/v2/models/ --numThreads 16 2>&1 | tee tier2b_msbooster.log",
+        "output": "tier2b_merged_msbooster.pin"
+      },
+
+      "step3_percolator": {
+        "note": "TO BE RUN - uses MSBooster-enhanced PIN",
+        "command": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/fragpipe/tools/percolator_3_6_5/linux/percolator --results-psms tier2b_percolator_psms.tsv --results-peptides tier2b_percolator_peptides.tsv --decoy-results-psms tier2b_percolator_decoy_psms.tsv --decoy-results-peptides tier2b_percolator_decoy_peptides.tsv --protein-decoy-pattern rev_ --num-threads 16 tier2b_merged_msbooster.pin 2>&1 | tee tier2b_percolator.log"
+      },
+
+      "step4_qc": {
+        "command": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/qc_percolator_analysis.sh tier2b_percolator_psms.tsv tier2b_qc_report.txt"
+      }
+    }
+  },
+
+  "tier3_open_mod": {
+    "description": "Open modification search - discover unexpected PTMs",
+    "status": "PARAMS NEED FIX, MSFragger PENDING, MSBooster PENDING, Percolator PENDING",
+    "directory": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/analyzed_dataset_30112025/tier3_open_mod/",
+    "params_file": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/tier3_open_mod.params",
+    "existing_pin_file": null,
+    "msfragger_already_run": false,
+
+    "CRITICAL_FIX_REQUIRED": {
+      "issue": "precursor_mass_lower is set to -150, but TMT unlabeled peptides have mass deficit of -229.16 Da",
+      "current_value": "precursor_mass_lower = -150",
+      "required_value": "precursor_mass_lower = -230",
+      "validation_rule": "Open search PSMs must be >= Tier 1 PSMs (72,673)"
+    },
+
+    "key_parameters": {
+      "enzyme": "Trypsin (KR, not before P)",
+      "specificity": "Fully tryptic (num_enzyme_termini = 2)",
+      "precursor_tolerance_CURRENT": "-150 to +500 Da (WRONG)",
+      "precursor_tolerance_CORRECTED": "-230 to +500 Da",
+      "fragment_tolerance": "0.5 Da",
+      "missed_cleavages": 2,
+      "localize_delta_mass": true,
+      "fixed_mods": {
+        "TMT11plex_Nterm": "+229.16293 Da",
+        "TMT11plex_K": "+229.16293 Da",
+        "Carbamidomethyl_C": "+57.02146 Da"
+      },
+      "variable_mods": {
+        "Oxidation_M": "+15.99490 Da (max 2)"
+      }
+    },
+
+    "commands": {
+      "step0_fix_params": {
+        "note": "MUST BE DONE FIRST",
+        "action": "Edit tier3_open_mod.params: change precursor_mass_lower from -150 to -230"
+      },
+
+      "step1_msfragger": {
+        "note": "TO BE RUN after params fix",
+        "command": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/jdk-21.0.2/bin/java -Xmx64G -jar /mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/fragpipe/tools/MSFragger-4.3/MSFragger-4.3.jar /mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/tier3_open_mod.params /mnt/storage_4t/pxdo35699_SPS_deep_2025/mzml_30112025/*.mzML 2>&1 | tee tier3_msfragger.log",
+        "working_directory": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/analyzed_dataset_30112025/tier3_open_mod/"
+      },
+
+      "step1b_merge_pins": {
+        "note": "Merge fraction PIN files after MSFragger",
+        "command": "head -1 NBCC123_20220406_Gunning_Taleb_ST_HS_F1.pin > tier3_merged.pin && for f in NBCC123*.pin; do tail -n +2 \"$f\" >> tier3_merged.pin; done"
+      },
+
+      "step2_msbooster": {
+        "note": "TO BE RUN after MSFragger",
+        "command": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/jdk-21.0.2/bin/java -Xmx32G -jar /mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/fragpipe/tools/MSBooster-1.2.31.jar --DiaFile /mnt/storage_4t/pxdo35699_SPS_deep_2025/analyzed_dataset_30112025/tier3_open_mod/tier3_merged.pin --specDir /mnt/storage_4t/pxdo35699_SPS_deep_2025/mzml_30112025 --predModel TMT_HCD_DeepLearning --koina https://koina.wilhelmlab.org:443/v2/models/ --numThreads 16 2>&1 | tee tier3_msbooster.log",
+        "output": "tier3_merged_msbooster.pin"
+      },
+
+      "step3_percolator": {
+        "note": "TO BE RUN after MSBooster",
+        "command": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/tools/fragpipe/tools/percolator_3_6_5/linux/percolator --results-psms tier3_percolator_psms.tsv --results-peptides tier3_percolator_peptides.tsv --decoy-results-psms tier3_percolator_decoy_psms.tsv --decoy-results-peptides tier3_percolator_decoy_peptides.tsv --protein-decoy-pattern rev_ --num-threads 16 tier3_merged_msbooster.pin 2>&1 | tee tier3_percolator.log"
+      },
+
+      "step4_qc": {
+        "command": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/qc_percolator_analysis.sh tier3_percolator_psms.tsv tier3_qc_report.txt",
+        "validation": "PSMs must be >= 72,673 (Tier 1 count)"
+      }
+    }
+  },
+
+  "execution_order": {
+    "recommended_sequence": [
+      "1. Tier 1: MSBooster -> Percolator -> QC (use existing PIN)",
+      "2. Tier 2A: MSBooster -> Percolator -> QC (use existing PIN)",
+      "3. Tier 2B: MSBooster -> Percolator -> QC (use existing PIN)",
+      "4. Tier 3: Fix params -> MSFragger -> Merge PINs -> MSBooster -> Percolator -> QC",
+      "5. Tier 4: Full pipeline (after Tier 3 validated)"
+    ],
+    "rationale": "Tiers 1, 2A, 2B have valid MSFragger output (PIN files). Only need to add MSBooster step and re-run Percolator. Tier 3 needs full pipeline due to params fix."
+  },
+
+  "validation_checks": {
+    "after_each_tier": [
+      "1. Verify MSBooster log file exists",
+      "2. Verify MSBooster-enhanced PIN file exists",
+      "3. Run QC script on Percolator output",
+      "4. Check PSM/Peptide/Protein counts are reasonable",
+      "5. For Tier 3: Verify PSMs >= Tier 1 PSMs"
+    ],
+    "qc_script": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/qc_percolator_analysis.sh",
+    "priority_proteins_script": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/verify_priority_proteins.sh"
+  }
+}

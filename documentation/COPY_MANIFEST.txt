@@ -1,0 +1,186 @@
+# COPY MANIFEST - Scripts to include in GitHub Repository
+# Format: SOURCE_PATH -> TARGET_PATH
+# Generated: 2026-01-06
+
+# ============================================================================
+# 01_PREPROCESSING (12 scripts)
+# ============================================================================
+
+# MSFragger Search
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/run_msfragger_tier1.sh -> 01_preprocessing/msfragger_search/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/tier1_canonical.params -> 01_preprocessing/msfragger_search/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/run_fragpipe_tier.sh -> 01_preprocessing/msfragger_search/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase2_variant_rescue.params -> 01_preprocessing/msfragger_search/
+
+# Percolator FDR
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/qc_percolator_analysis.sh -> 01_preprocessing/percolator_fdr/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/merge_pin.py -> 01_preprocessing/percolator_fdr/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/merge_pin_boosted.py -> 01_preprocessing/msbooster_rescoring/
+
+# Database Construction
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/databases/build_scripts/build_expanded_microdatabase.py -> 01_preprocessing/database_construction/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/databases/build_scripts/add_pak_variants.py -> 01_preprocessing/database_construction/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/generate_decoys.py -> 01_preprocessing/database_construction/
+
+# Utilities
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/split_mgf_by_fraction.py -> 01_preprocessing/utilities/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/PIPELINE_COMMANDS_v1.0.json -> 01_preprocessing/
+
+# ============================================================================
+# 02_PROTEOMICS_ANALYSIS (8 scripts)
+# ============================================================================
+
+# Imputation
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/run_phase4_v2_35_categorization_qrilc_hardened.sh -> 02_proteomics_analysis/imputation_qrilc/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/run_dreamai_imputation.R -> 02_proteomics_analysis/imputation_qrilc/
+
+# Normalization & Deconvolution
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/run_phase4_v2_36_deconvolution.sh -> 02_proteomics_analysis/normalization/
+
+# Differential Expression
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/run_phase5_statistical_analysis_v5.sh -> 02_proteomics_analysis/differential_expression_deqms/
+
+# Effect Size Statistics
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/calculate_hedges_g_deconvolved.py -> 02_proteomics_analysis/effect_size_statistics/
+
+# Configuration & Validation
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/config_visualization_v2.py -> 02_proteomics_analysis/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/verify_priority_proteins.sh -> 02_proteomics_analysis/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/assess_bsa_contamination.py -> 02_proteomics_analysis/pathway_analysis/
+
+# ============================================================================
+# 03_KINOME_ANALYSIS (8 scripts)
+# ============================================================================
+
+# Screen Processing
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/kinomescreen_analysis_data_iqdma/kinome_analysis.py -> 03_kinome_analysis/screen_processing/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/kinomescreen_analysis_data_iqdma/advanced_analysis.py -> 03_kinome_analysis/screen_processing/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/kinomescreen_analysis_data_iqdma/master_coordinator.py -> 03_kinome_analysis/screen_processing/
+
+# Pathway Inhibition
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/kinomescreen_analysis_data_iqdma/create_crosstalk_figures.py -> 03_kinome_analysis/pathway_inhibition/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/kinomescreen_analysis_data_iqdma/pathway_crosstalk_analysis.py -> 03_kinome_analysis/pathway_inhibition/
+
+# Visualization
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/kinomescreen_analysis_data_iqdma/improved_network.py -> 03_kinome_analysis/visualization/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/kinomescreen_analysis_data_iqdma/compile_final_uniform.py -> 03_kinome_analysis/visualization/
+
+# Entry Point
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/kinomescreen_analysis_data_iqdma/run_analysis.sh -> 03_kinome_analysis/
+
+# ============================================================================
+# 04_INTEGRATION (23 scripts)
+# ============================================================================
+
+# Kinome-Proteome Correlation
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts/figure_02_kinase_substrate_chord.py -> 04_integration/kinome_proteome_correlation/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts/figure_04_kinome_upset.py -> 04_integration/kinome_proteome_correlation/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts/figure_05_hedges_g_kinome_overlay.py -> 04_integration/kinome_proteome_correlation/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts/figure_08_1_rrho_concordance.py -> 04_integration/kinome_proteome_correlation/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts/figure_08_2_quadrant_scatter.py -> 04_integration/kinome_proteome_correlation/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts/figure_08_3_forest_plot.py -> 04_integration/kinome_proteome_correlation/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts/figure_08_5_kea3_heatmap.py -> 04_integration/kinome_proteome_correlation/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts/run_concordance_28kinases.py -> 04_integration/kinome_proteome_correlation/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts/run_substrate_enrichment_28kinases.py -> 04_integration/kinome_proteome_correlation/
+
+# Network Analysis
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts/figure_01_pathway_circos.py -> 04_integration/network_analysis/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts/figure_03_enhanced_sankey.py -> 04_integration/network_analysis/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts/figure_06_kinase_substrate_network_v2.py -> 04_integration/network_analysis/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts/figure_06_combined_A4.py -> 04_integration/network_analysis/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts/figure_08_4_ks_network.py -> 04_integration/network_analysis/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts/figure_08_7_circos_integration.py -> 04_integration/network_analysis/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts/figure_13_multiomics_circos.py -> 04_integration/network_analysis/
+
+# Mechanistic Model
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts/figure_07b_radial_dendrogram.py -> 04_integration/mechanistic_model/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts/figure_12sb_pathway_sunburst.py -> 04_integration/mechanistic_model/
+
+# Utilities
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/utils/__init__.py -> 04_integration/utils/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/utils/hedges_g_loader.py -> 04_integration/utils/
+
+# Section Generator
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts/generate_section8_figures.py -> 04_integration/
+
+# Legend Scripts
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts/figure_06_legend_only.py -> 04_integration/network_analysis/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts/figure_07b_legends_only.py -> 04_integration/mechanistic_model/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts/figure_08_2_legends_only.py -> 04_integration/kinome_proteome_correlation/
+
+# ============================================================================
+# 05_VISUALIZATION (44 scripts)
+# ============================================================================
+
+# Main Batch Scripts (11)
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/batch1_qc_figures.py -> 05_visualization/supplementary_figures/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/batch2_sample_level.py -> 05_visualization/main_figures/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/batch3_differential_expression.py -> 05_visualization/main_figures/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/batch4_dose_response.py -> 05_visualization/main_figures/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/batch5_heatmaps_clustering.py -> 05_visualization/main_figures/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/batch5_omnipath_pathways.py -> 05_visualization/main_figures/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/batch6_pathway_enrichment.py -> 05_visualization/main_figures/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/batch7_networks_circos.py -> 05_visualization/main_figures/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/batch8_ctcl_specific.py -> 05_visualization/main_figures/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/batch9_validation_comparison.py -> 05_visualization/main_figures/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/batch10_composite_figures.py -> 05_visualization/main_figures/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/batch11_inflammation_analysis_v2.py -> 05_visualization/supplementary_figures/
+
+# CDC42 & Effect Size Scripts
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/fig_9_6_effect_size_comprehensive.py -> 05_visualization/main_figures/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/fig_9_6_corrected_cohens_d.py -> 05_visualization/main_figures/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/cdc42_peptide_validation_v2.py -> 05_visualization/main_figures/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/cdc42_structural_analysis.py -> 05_visualization/main_figures/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/fig_9_7_isoform_differential_response.py -> 05_visualization/main_figures/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/fig_9_10_cdc42_ptm_mechanism.py -> 05_visualization/main_figures/
+
+# Correlation Scripts
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/fig_7_21_correlation_with_significance.py -> 05_visualization/main_figures/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/fig_7_21_spearman_with_pvalues.py -> 05_visualization/main_figures/
+
+# Figure Polish Scripts
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/compile_fig_6_9_10_11_A4_v2.py -> 05_visualization/main_figures/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/regenerate_fig_6_12_larger_font.py -> 05_visualization/main_figures/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/fix_fig_6_14_add_pakrho.py -> 05_visualization/main_figures/
+
+# Utilities & Orchestration
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/run_all_visualizations.py -> 05_visualization/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/verify_all_figures.py -> 05_visualization/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/fetch_uniprot_localization.py -> 05_visualization/utilities/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/map_supplementary_figures.py -> 05_visualization/
+
+# Manuscript Generation
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/generate_main_figure_legends_docx.py -> 05_visualization/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/generate_supplementary_figure_legends_docx.py -> 05_visualization/
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/generate_materials_methods_docx.py -> 05_visualization/
+
+# Batch 11 Subdirectory
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization/batch_11/batch11_hartman_network.py -> 05_visualization/supplementary_figures/
+
+# OmniPath Integration
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_7_omnipath/omnipath_worklow.py -> 05_visualization/utilities/
+
+# ============================================================================
+# DATA FILES (Reference Data)
+# ============================================================================
+
+/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/data/raw/kinome_screen_data.tsv -> data/kinome/
+
+# ============================================================================
+# DOCUMENTATION FILES (to be generated)
+# ============================================================================
+
+# Will be created during Phase 5:
+# - README.md (main)
+# - 01_preprocessing/README.md
+# - 02_proteomics_analysis/README.md
+# - 03_kinome_analysis/README.md
+# - 04_integration/README.md
+# - 05_visualization/README.md
+# - requirements.txt
+# - environment.yml
+# - LICENSE
+
+# ============================================================================
+# TOTAL: 95 scripts + 1 data file
+# ============================================================================

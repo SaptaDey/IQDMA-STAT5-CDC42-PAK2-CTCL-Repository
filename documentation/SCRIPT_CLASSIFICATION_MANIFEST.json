@@ -1,0 +1,544 @@
+{
+  "manifest_version": "1.0",
+  "created": "2026-01-06",
+  "manuscript_title": "IQDMA disrupts STAT5 nuclear transport through CDC42-PAK2 axis collapse in cutaneous T-cell lymphoma",
+  "total_scripts_for_repository": 95,
+
+  "classification_summary": {
+    "01_preprocessing": 12,
+    "02_proteomics_analysis": 8,
+    "03_kinome_analysis": 8,
+    "04_integration": 23,
+    "05_visualization": 44
+  },
+
+  "01_preprocessing": {
+    "description": "Raw data processing: MSFragger search, MSBooster rescoring, Percolator FDR control",
+    "source_directory": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025",
+    "scripts": [
+      {
+        "filename": "run_msfragger_tier1.sh",
+        "purpose": "MSFragger canonical tryptic search",
+        "final_version": true,
+        "target_path": "01_preprocessing/msfragger_search/"
+      },
+      {
+        "filename": "tier1_canonical.params",
+        "purpose": "MSFragger search parameters",
+        "final_version": true,
+        "target_path": "01_preprocessing/msfragger_search/"
+      },
+      {
+        "filename": "run_fragpipe_tier.sh",
+        "purpose": "FragPipe integration wrapper",
+        "final_version": true,
+        "target_path": "01_preprocessing/msfragger_search/"
+      },
+      {
+        "filename": "qc_percolator_analysis.sh",
+        "purpose": "Percolator FDR control at 1%",
+        "final_version": true,
+        "target_path": "01_preprocessing/percolator_fdr/"
+      },
+      {
+        "filename": "merge_pin.py",
+        "purpose": "Merge Percolator PIN files",
+        "final_version": true,
+        "target_path": "01_preprocessing/percolator_fdr/"
+      },
+      {
+        "filename": "merge_pin_boosted.py",
+        "purpose": "Merge MSBooster-enhanced PIN files",
+        "final_version": true,
+        "target_path": "01_preprocessing/msbooster_rescoring/"
+      },
+      {
+        "filename": "generate_decoys.py",
+        "purpose": "Generate decoy sequences with rev_ prefix",
+        "final_version": true,
+        "target_path": "01_preprocessing/database_construction/"
+      },
+      {
+        "filename": "phase2_variant_rescue.params",
+        "purpose": "Variant rescue search parameters",
+        "final_version": true,
+        "target_path": "01_preprocessing/msfragger_search/"
+      },
+      {
+        "filename": "PIPELINE_COMMANDS_v1.0.json",
+        "purpose": "Complete pipeline command reference",
+        "final_version": true,
+        "target_path": "01_preprocessing/"
+      },
+      {
+        "filename": "build_expanded_microdatabase.py",
+        "source": "databases/build_scripts/",
+        "purpose": "Build MSFragger target database",
+        "final_version": true,
+        "target_path": "01_preprocessing/database_construction/"
+      },
+      {
+        "filename": "add_pak_variants.py",
+        "source": "databases/build_scripts/",
+        "purpose": "Add PAK1/PAK2/PAK4 variants to database",
+        "final_version": true,
+        "target_path": "01_preprocessing/database_construction/"
+      },
+      {
+        "filename": "split_mgf_by_fraction.py",
+        "purpose": "Split MGF files by LC fraction",
+        "final_version": true,
+        "target_path": "01_preprocessing/utilities/"
+      }
+    ]
+  },
+
+  "02_proteomics_analysis": {
+    "description": "Quantification, imputation, differential expression, statistics",
+    "source_directory": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025",
+    "scripts": [
+      {
+        "filename": "run_phase4_v2_35_categorization_qrilc_hardened.sh",
+        "purpose": "QRILC imputation - FINAL hardened version",
+        "final_version": true,
+        "target_path": "02_proteomics_analysis/imputation_qrilc/"
+      },
+      {
+        "filename": "run_phase4_v2_36_deconvolution.sh",
+        "purpose": "Isoform-level deconvolution",
+        "final_version": true,
+        "target_path": "02_proteomics_analysis/normalization/"
+      },
+      {
+        "filename": "run_phase5_statistical_analysis_v5.sh",
+        "purpose": "DEqMS differential expression - FINAL version",
+        "final_version": true,
+        "target_path": "02_proteomics_analysis/differential_expression_deqms/"
+      },
+      {
+        "filename": "calculate_hedges_g_deconvolved.py",
+        "source": "phase_5_visualization/",
+        "purpose": "Hedges' g effect size calculation",
+        "final_version": true,
+        "target_path": "02_proteomics_analysis/effect_size_statistics/"
+      },
+      {
+        "filename": "config_visualization_v2.py",
+        "source": "phase_5_visualization/",
+        "purpose": "Master configuration - colors, thresholds, protein mappings",
+        "final_version": true,
+        "target_path": "02_proteomics_analysis/"
+      },
+      {
+        "filename": "run_dreamai_imputation.R",
+        "purpose": "Alternative DreamAI imputation (R)",
+        "final_version": true,
+        "target_path": "02_proteomics_analysis/imputation_qrilc/"
+      },
+      {
+        "filename": "assess_bsa_contamination.py",
+        "purpose": "BSA contamination assessment",
+        "final_version": true,
+        "target_path": "02_proteomics_analysis/pathway_analysis/"
+      },
+      {
+        "filename": "verify_priority_proteins.sh",
+        "purpose": "Validate 8 priority proteins detection",
+        "final_version": true,
+        "target_path": "02_proteomics_analysis/"
+      }
+    ]
+  },
+
+  "03_kinome_analysis": {
+    "description": "Kinome screen processing and visualization",
+    "source_directory": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/kinomescreen_analysis_data_iqdma",
+    "scripts": [
+      {
+        "filename": "kinome_analysis.py",
+        "purpose": "Main kinome screen analysis",
+        "final_version": true,
+        "target_path": "03_kinome_analysis/screen_processing/"
+      },
+      {
+        "filename": "advanced_analysis.py",
+        "purpose": "Advanced kinome analysis",
+        "final_version": true,
+        "target_path": "03_kinome_analysis/screen_processing/"
+      },
+      {
+        "filename": "improved_network.py",
+        "purpose": "Kinome network visualization",
+        "final_version": true,
+        "target_path": "03_kinome_analysis/visualization/"
+      },
+      {
+        "filename": "create_crosstalk_figures.py",
+        "purpose": "Pathway crosstalk analysis",
+        "final_version": true,
+        "target_path": "03_kinome_analysis/pathway_inhibition/"
+      },
+      {
+        "filename": "master_coordinator.py",
+        "purpose": "Multi-agent analysis orchestration",
+        "final_version": true,
+        "target_path": "03_kinome_analysis/screen_processing/"
+      },
+      {
+        "filename": "run_analysis.sh",
+        "purpose": "Kinome analysis entry point",
+        "final_version": true,
+        "target_path": "03_kinome_analysis/"
+      },
+      {
+        "filename": "compile_final_uniform.py",
+        "purpose": "Final figure compilation",
+        "final_version": true,
+        "target_path": "03_kinome_analysis/visualization/"
+      },
+      {
+        "filename": "pathway_crosstalk_analysis.py",
+        "purpose": "Pathway crosstalk quantification",
+        "final_version": true,
+        "target_path": "03_kinome_analysis/pathway_inhibition/"
+      }
+    ]
+  },
+
+  "04_integration": {
+    "description": "Kinome-proteomics integration analysis",
+    "source_directory": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts",
+    "scripts": [
+      {
+        "filename": "figure_01_pathway_circos.py",
+        "purpose": "Figure 13: Pathway Circos plot",
+        "final_version": true,
+        "target_path": "04_integration/network_analysis/"
+      },
+      {
+        "filename": "figure_02_kinase_substrate_chord.py",
+        "purpose": "Kinase-substrate chord diagram",
+        "final_version": true,
+        "target_path": "04_integration/kinome_proteome_correlation/"
+      },
+      {
+        "filename": "figure_03_enhanced_sankey.py",
+        "purpose": "Enhanced Sankey diagram",
+        "final_version": true,
+        "target_path": "04_integration/network_analysis/"
+      },
+      {
+        "filename": "figure_04_kinome_upset.py",
+        "purpose": "UpSet plot for kinome overlap",
+        "final_version": true,
+        "target_path": "04_integration/kinome_proteome_correlation/"
+      },
+      {
+        "filename": "figure_05_hedges_g_kinome_overlay.py",
+        "purpose": "Effect size kinome overlay",
+        "final_version": true,
+        "target_path": "04_integration/kinome_proteome_correlation/"
+      },
+      {
+        "filename": "figure_06_kinase_substrate_network_v2.py",
+        "purpose": "Kinase-substrate network - FINAL v2",
+        "final_version": true,
+        "target_path": "04_integration/network_analysis/"
+      },
+      {
+        "filename": "figure_06_combined_A4.py",
+        "purpose": "Combined A4 layout",
+        "final_version": true,
+        "target_path": "04_integration/network_analysis/"
+      },
+      {
+        "filename": "figure_07b_radial_dendrogram.py",
+        "purpose": "Radial dendrogram visualization",
+        "final_version": true,
+        "target_path": "04_integration/mechanistic_model/"
+      },
+      {
+        "filename": "figure_08_1_rrho_concordance.py",
+        "purpose": "RRHO concordance analysis",
+        "final_version": true,
+        "target_path": "04_integration/kinome_proteome_correlation/"
+      },
+      {
+        "filename": "figure_08_2_quadrant_scatter.py",
+        "purpose": "Quadrant scatter plot",
+        "final_version": true,
+        "target_path": "04_integration/kinome_proteome_correlation/"
+      },
+      {
+        "filename": "figure_08_3_forest_plot.py",
+        "purpose": "Forest plot effect sizes",
+        "final_version": true,
+        "target_path": "04_integration/kinome_proteome_correlation/"
+      },
+      {
+        "filename": "figure_08_4_ks_network.py",
+        "purpose": "Kinase-substrate network panel",
+        "final_version": true,
+        "target_path": "04_integration/network_analysis/"
+      },
+      {
+        "filename": "figure_08_5_kea3_heatmap.py",
+        "purpose": "KEA3 kinase enrichment heatmap",
+        "final_version": true,
+        "target_path": "04_integration/kinome_proteome_correlation/"
+      },
+      {
+        "filename": "figure_08_7_circos_integration.py",
+        "purpose": "Circos integration plot",
+        "final_version": true,
+        "target_path": "04_integration/network_analysis/"
+      },
+      {
+        "filename": "figure_12sb_pathway_sunburst.py",
+        "purpose": "Pathway sunburst diagram",
+        "final_version": true,
+        "target_path": "04_integration/mechanistic_model/"
+      },
+      {
+        "filename": "figure_13_multiomics_circos.py",
+        "purpose": "Figure 15: Multi-omics Circos",
+        "final_version": true,
+        "target_path": "04_integration/network_analysis/"
+      },
+      {
+        "filename": "generate_section8_figures.py",
+        "purpose": "Section 8 figure generation",
+        "final_version": true,
+        "target_path": "04_integration/"
+      },
+      {
+        "filename": "run_concordance_28kinases.py",
+        "purpose": "28-kinase concordance analysis",
+        "final_version": true,
+        "target_path": "04_integration/kinome_proteome_correlation/"
+      },
+      {
+        "filename": "run_substrate_enrichment_28kinases.py",
+        "purpose": "Substrate enrichment for 28 kinases",
+        "final_version": true,
+        "target_path": "04_integration/kinome_proteome_correlation/"
+      }
+    ],
+    "utilities": {
+      "source": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/utils",
+      "scripts": [
+        {
+          "filename": "__init__.py",
+          "target_path": "04_integration/utils/"
+        },
+        {
+          "filename": "hedges_g_loader.py",
+          "purpose": "Hedges' g data loading utility",
+          "target_path": "04_integration/utils/"
+        }
+      ]
+    },
+    "archived_patterns": {
+      "source": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/Kinome_Proteomics_Integration/scripts/archived_patterns",
+      "include": true,
+      "reason": "Reference implementations for methodology documentation",
+      "scripts": [
+        "concordance_analysis_hedges_g.py",
+        "kinome_detection_analysis_hedges_g.py",
+        "substrate_enrichment_analysis_v2.py"
+      ]
+    }
+  },
+
+  "05_visualization": {
+    "description": "Figure generation scripts for main and supplementary figures",
+    "source_directory": "/mnt/storage_4t/pxdo35699_SPS_deep_2025/Scripts_30112025/phase_5_visualization",
+    "main_figures_mapping": {
+      "Figure_1_2": {
+        "category": "Kinome Screen",
+        "source": "kinomescreen_analysis_data_iqdma",
+        "scripts": ["kinome_analysis.py", "improved_network.py"]
+      },
+      "Figure_3_5": {
+        "category": "In Vivo / IHC",
+        "source": "GraphPad Prism / Microscopy Software",
+        "scripts": "N/A - External tools"
+      },
+      "Figure_6_12": {
+        "category": "Proteomics",
+        "source": "phase_5_visualization",
+        "scripts": ["batch1-batch9*.py"]
+      },
+      "Figure_13_15": {
+        "category": "Integration",
+        "source": "Kinome_Proteomics_Integration/scripts",
+        "scripts": ["figure_01-13*.py"]
+      }
+    },
+    "batch_scripts": [
+      {
+        "filename": "batch1_qc_figures.py",
+        "generates": ["S1 (8 panels)"],
+        "purpose": "Quality control figures",
+        "final_version": true,
+        "target_path": "05_visualization/supplementary_figures/figure_S01/"
+      },
+      {
+        "filename": "batch2_sample_level.py",
+        "generates": ["Main 1A", "S2 (A,C,F)"],
+        "purpose": "t-SNE, PCA, sample clustering",
+        "final_version": true,
+        "target_path": "05_visualization/main_figures/figure_06/"
+      },
+      {
+        "filename": "batch3_differential_expression.py",
+        "generates": ["Main 1F-G", "S2 (B,D,E)"],
+        "purpose": "Volcano plots, differential expression",
+        "final_version": true,
+        "target_path": "05_visualization/main_figures/figure_07/"
+      },
+      {
+        "filename": "batch4_dose_response.py",
+        "generates": ["Main 1C-E", "Main 2A-C", "S4"],
+        "purpose": "Dose-response curves, pathway aggregation",
+        "final_version": true,
+        "target_path": "05_visualization/main_figures/figure_08/"
+      },
+      {
+        "filename": "batch5_heatmaps_clustering.py",
+        "generates": ["Main 3", "S5", "S6A"],
+        "purpose": "Heatmaps, hierarchical clustering",
+        "final_version": true,
+        "target_path": "05_visualization/main_figures/figure_09/"
+      },
+      {
+        "filename": "batch6_pathway_enrichment.py",
+        "generates": ["Main 4", "S6B", "S7", "S8"],
+        "purpose": "GSEA, pathway enrichment",
+        "final_version": true,
+        "target_path": "05_visualization/main_figures/figure_10/"
+      },
+      {
+        "filename": "batch7_networks_circos.py",
+        "generates": ["Main 8A-E"],
+        "purpose": "Network visualization, Circos plots",
+        "final_version": true,
+        "target_path": "05_visualization/main_figures/figure_11/"
+      },
+      {
+        "filename": "batch8_ctcl_specific.py",
+        "generates": ["Main 5-7", "S9"],
+        "purpose": "CTCL-specific pathway analysis",
+        "final_version": true,
+        "target_path": "05_visualization/main_figures/figure_12/"
+      },
+      {
+        "filename": "batch9_validation_comparison.py",
+        "generates": ["Main 1B,D", "S3"],
+        "purpose": "Effect size validation, Hedges' g",
+        "final_version": true,
+        "target_path": "05_visualization/main_figures/figure_06/"
+      },
+      {
+        "filename": "batch10_composite_figures.py",
+        "generates": ["Composite panels"],
+        "purpose": "Multi-panel A4 composites",
+        "final_version": true,
+        "target_path": "05_visualization/main_figures/"
+      },
+      {
+        "filename": "batch11_inflammation_analysis_v2.py",
+        "generates": ["Inflammation markers"],
+        "purpose": "Inflammation protein analysis - FINAL v2",
+        "final_version": true,
+        "target_path": "05_visualization/supplementary_figures/"
+      }
+    ],
+    "specialized_scripts": [
+      {
+        "filename": "fig_9_6_effect_size_comprehensive.py",
+        "purpose": "CDC42 isoform discovery (g=-4.25)",
+        "final_version": true,
+        "target_path": "05_visualization/main_figures/figure_06/"
+      },
+      {
+        "filename": "cdc42_structural_analysis.py",
+        "purpose": "CDC42 lipid/PTM switch mechanism",
+        "final_version": true,
+        "target_path": "05_visualization/main_figures/figure_06/"
+      },
+      {
+        "filename": "fig_7_21_spearman_with_pvalues.py",
+        "purpose": "pY-STAT5 correlation analysis",
+        "final_version": true,
+        "target_path": "05_visualization/main_figures/figure_11/"
+      },
+      {
+        "filename": "fetch_uniprot_localization.py",
+        "purpose": "UniProt subcellular localization API",
+        "final_version": true,
+        "target_path": "05_visualization/utilities/"
+      },
+      {
+        "filename": "run_all_visualizations.py",
+        "purpose": "Master orchestrator for all batches",
+        "final_version": true,
+        "target_path": "05_visualization/"
+      },
+      {
+        "filename": "verify_all_figures.py",
+        "purpose": "Figure QC verification",
+        "final_version": true,
+        "target_path": "05_visualization/"
+      }
+    ],
+    "omnipath_scripts": [
+      {
+        "filename": "batch5_omnipath_pathways.py",
+        "purpose": "OmniPath pathway integration",
+        "final_version": true,
+        "target_path": "05_visualization/main_figures/"
+      }
+    ]
+  },
+
+  "excluded_scripts": {
+    "reason": "Intermediate versions, backups, or deprecated",
+    "directories_excluded": [
+      "Kinome_Proteomics_Integration/old_analysis_DO_NOT_USE/",
+      "Scripts_30112025/phase_5_visualization/archive/"
+    ],
+    "patterns_excluded": [
+      "temp_*.py",
+      "*_backup.py",
+      "*_v1.py (when v2 exists)",
+      "*_v2.py (when v3+ exists)",
+      "run_phase4_v2_32_*.sh (superseded by v2_35_hardened)",
+      "run_phase5_statistical_analysis_v4.sh (superseded by v5)"
+    ]
+  },
+
+  "data_files_to_include": {
+    "kinome_raw": {
+      "source": "Kinome_Proteomics_Integration/data/raw/kinome_screen_data.tsv",
+      "target": "data/kinome/"
+    },
+    "processed_reference": {
+      "note": "Include minimal processed data for reproducibility testing",
+      "files": [
+        "kinome_proteomics_matched_comprehensive.tsv"
+      ]
+    }
+  },
+
+  "documentation_to_generate": {
+    "README.md": "Main repository overview",
+    "01_preprocessing/README.md": "Pipeline preprocessing documentation",
+    "02_proteomics_analysis/README.md": "Statistical analysis methods",
+    "03_kinome_analysis/README.md": "Kinome screen analysis",
+    "04_integration/README.md": "Multi-omics integration",
+    "05_visualization/README.md": "Figure generation guide",
+    "requirements.txt": "Python dependencies",
+    "environment.yml": "Conda environment"
+  }
+}

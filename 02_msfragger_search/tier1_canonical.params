@@ -1,0 +1,140 @@
+# MSFragger 4.3 - Tier 1: Canonical High-Confidence Search
+# num_enzyme_termini = 2 (fully tryptic)
+# PXD035699: IQDMA Treatment of SeAx CTCL Cells
+# TMT11-plex SPS-MS3
+# Generated: 2025-12-01
+
+# Database
+database_name = /mnt/storage_4t/pxdo35699_SPS_deep_2025/databases/pass1_target_decoy_database.fasta
+decoy_prefix = rev_
+num_threads = 62
+
+# Mass tolerances
+precursor_mass_lower = -20
+precursor_mass_upper = 20
+precursor_mass_units = 1
+precursor_true_tolerance = 20
+precursor_true_units = 1
+fragment_mass_tolerance = 0.5
+fragment_mass_units = 0
+calibrate_mass = 2
+
+# Data type
+data_type = 0
+precursor_mass_mode = selected
+
+# Isotope error
+isotope_error = 0/1/2
+mass_offsets = 0.0
+
+# Enzyme - Standard Trypsin (cuts K/R, not before P)
+search_enzyme_name_1 = Trypsin
+search_enzyme_cut_1 = KR
+search_enzyme_nocut_1 = P
+search_enzyme_sense_1 = C
+allowed_missed_cleavage_1 = 2
+
+search_enzyme_name_2 = null
+search_enzyme_cut_2 =
+search_enzyme_nocut_2 =
+search_enzyme_sense_2 = C
+allowed_missed_cleavage_2 = 2
+
+# Fully tryptic
+num_enzyme_termini = 2
+
+# Peptide constraints
+digest_min_length = 7
+digest_max_length = 50
+digest_mass_range = 500.0 5000.0
+
+# Clipping
+clip_nTerm_M = 1
+
+# Variable modifications
+# Oxidation (M), Deamidation (NQ)
+variable_mod_01 = 15.99490 M 3
+variable_mod_02 = 0.98400 NQ 3
+
+allow_multiple_variable_mods_on_residue = 0
+max_variable_mods_per_peptide = 3
+max_variable_mods_combinations = 5000
+
+# Fixed modifications
+# TMT11plex: +229.1629 on N-term and K
+# Carbamidomethyl: +57.0215 on C
+add_Cterm_peptide = 0.0
+add_Nterm_peptide = 229.16293
+add_Cterm_protein = 0.0
+add_Nterm_protein = 0.0
+
+add_G_glycine = 0.0
+add_A_alanine = 0.0
+add_S_serine = 0.0
+add_P_proline = 0.0
+add_V_valine = 0.0
+add_T_threonine = 0.0
+add_C_cysteine = 57.02146
+add_L_leucine = 0.0
+add_I_isoleucine = 0.0
+add_N_asparagine = 0.0
+add_D_aspartic_acid = 0.0
+add_Q_glutamine = 0.0
+add_K_lysine = 229.16293
+add_E_glutamic_acid = 0.0
+add_M_methionine = 0.0
+add_H_histidine = 0.0
+add_F_phenylalanine = 0.0
+add_R_arginine = 0.0
+add_Y_tyrosine = 0.0
+add_W_tryptophan = 0.0
+
+# Fragment ion settings
+fragment_ion_series = b,y
+ion_series_nterm = 0
+ion_series_cterm = 0
+
+# Spectral processing
+deisotope = 1
+deneutralloss = 1
+remove_precursor_peak = 1
+remove_precursor_range = -1.5,1.5
+intensity_transform = 0
+activation_types = all
+analyzer_types = all
+
+# Output
+output_format = pepXML_pin
+output_report_topN = 1
+output_max_expect = 50
+report_alternative_proteins = 1
+
+# Charge
+precursor_charge = 2 6
+override_charge = 0
+max_fragment_charge = 2
+
+# Peak matching
+track_zero_topN = 0
+zero_bin_accept_expect = 0
+zero_bin_mult_expect = 1
+minimum_peaks = 15
+use_topN_peaks = 150
+min_fragments_modelling = 2
+min_matched_fragments = 4
+min_sequence_matches = 2
+minimum_ratio = 0.01
+
+# Localization
+localize_delta_mass = 0
+delta_mass_exclude_ranges = (-1.5,3.5)
+mass_diff_to_variable_mod = 0
+
+# Other
+labile_search_mode = off
+restrict_deltamass_to = all
+diagnostic_intensity_filter = 0
+check_spectral_files = 1
+group_variable = 0
+write_calibrated_mzml = 0
+write_uncalibrated_mzml = 0
